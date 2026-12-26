@@ -471,4 +471,4 @@ public class FontPathToPointsView extends View {
 
 ## 阅读补充
 
-一般字形可能由多个轮廓组成，例如带内孔的字母。处理每个轮廓时分别保存路径片段，可以避免在两个轮廓之间误画连线。可运行的描边示例在 [GlyphOutlineView](../../demo/src/main/java/io/github/soloog/smartian/GlyphOutlineView.java)。
+一般字形可能由多个轮廓组成，例如带内孔的字母。处理每个轮廓时分别保存路径片段，可以避免在两个轮廓之间误画连线。可运行的描边示例在 [FontPathToPointsView](../../smartian/src/main/java/io/github/soloog/smartian/geometry/FontPathToPointsView.java)。

@@ -23,20 +23,48 @@ Click an original article preview to read how the effect was built.
 - **Process and render images.** Start with [mosaic sampling](articles/bitmaps/mosaic.md), then explore [mesh distortion](articles/bitmaps/convex-lens.md) or [bitmap filters and perceptual similarity](articles/bitmaps/bitmap-image-processing.md).
 - **Build richer animations.** Read [staggered timelines](articles/animation/sequential-animation.md) before [loading indicators](articles/animation/loading-effects.md). Compare [fireworks](articles/animation/buffered-fireworks.md) and [code rain](articles/animation/buffered-code-rain.md) for two uses of a persistent frame buffer.
 
-## Run the Android demo
+## Use the library
 
-The Java demo uses the package and application ID `io.github.soloog.smartian`. It contains two runnable examples:
+`:smartian` is a Java Android library with **Android 5.0 / API 21** as its minimum version. Its public packages are `io.github.soloog.smartian.views`, `.geometry`, `.bitmaps` and `.animation`. The [source index](docs/library.md) maps all 23 articles to runnable implementations.
 
-- **Glyph outlines.** Replay a progressive stroke drawn along each contour in the text path.
-- **Bitmap processing.** Compare the original image with brightness, grayscale and Otsu thresholding on the same generated input.
-
-Open the repo in Android Studio and run the `demo` module. From a terminal with JDK 11 and Android SDK 32 configured:
+If both modules are in the same Gradle build, add `implementation project(':smartian')` to the app module's dependencies. To consume the standalone AAR, build it first:
 
 ```sh
-./gradlew :demo:assembleDebug
+./gradlew :smartian:assembleRelease
 ```
 
-The debug APK is written to `demo/build/outputs/apk/debug/demo-debug.apk`. The demo requires Android 5.0 / API 21 or later.
+Copy `smartian/build/outputs/aar/smartian-release.aar` to the app module's `libs/` and declare its dependencies. Enable AndroidX in the consumer project.
+
+```groovy
+dependencies {
+    implementation files('libs/smartian-release.aar')
+    implementation 'androidx.recyclerview:recyclerview:1.2.1'
+    implementation 'androidx.core:core:1.6.0'
+}
+```
+
+```java
+import io.github.soloog.smartian.bitmaps.BitmapUtil;
+import io.github.soloog.smartian.bitmaps.ConvexLensView;
+
+Bitmap grayscale = BitmapUtil.bitmap2GrayBitmap(original);
+ConvexLensView lens = new ConvexLensView(context);
+lens.setBitmap(grayscale);
+```
+
+Inputs passed to bitmap views remain caller-owned. Keep them valid while displayed and call input setters on the UI thread. Bitmap conversion and perceptual fingerprinting can run on a worker. Sticky headers support vertical forward layouts. Paragraph justification uses Android's text layout on API 26+ and its normal alignment on older versions.
+
+## Run the Android demo
+
+Open the repo in Android Studio and run `demo`. Its application ID is `io.github.soloog.smartian`. The gallery hosts 30 examples backed by the library, including both magnifiers, custom text, sticky headers, image filters, and particle effects. Select an example from the dropdown. A separate action button appears for effects that can be replayed or triggered.
+
+With JDK 11 and Android SDK 32 installed:
+
+```sh
+./gradlew :smartian:lintDebug :demo:assembleDebug
+```
+
+The debug APK is written to `demo/build/outputs/apk/debug/demo-debug.apk`. To exercise the gallery and bitmap checks on a connected test device, run `./gradlew :demo:connectedDebugAndroidTest`.
 
 ## Article index
 

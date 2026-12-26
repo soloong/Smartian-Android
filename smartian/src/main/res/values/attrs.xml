@@ -1,0 +1,8 @@
+<resources>
+    <declare-styleable name="BoringTextView">
+        <attr name="android:text" />
+        <attr name="android:textSize" />
+        <attr name="android:textColor" />
+        <attr name="android:includeFontPadding" />
+    </declare-styleable>
+</resources>

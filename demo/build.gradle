@@ -1,7 +1,7 @@
 apply plugin: 'com.android.application'
 
 android {
-    namespace 'io.github.soloog.smartian'
+    namespace 'io.github.soloog.smartian.demo'
     compileSdk 32
 
     defaultConfig {
@@ -10,5 +10,10 @@ android {
         targetSdk 32
         versionCode 1
         versionName '0.1.0'
+        testInstrumentationRunner 'io.github.soloog.smartian.SmartianSmokeRunner'
     }
+}
+
+dependencies {
+    implementation project(':smartian')
 }

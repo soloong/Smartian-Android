@@ -23,20 +23,48 @@
 - **处理和绘制图片**：从[马赛克的网格采样](articles/bitmaps/mosaic.md)继续到[网格变形](articles/bitmaps/convex-lens.md)，或看[亮度、灰度、二值化与相似度](articles/bitmaps/bitmap-image-processing.md)。
 - **组织连续动画**：先读[顺序与错峰时序](articles/animation/sequential-animation.md)和[加载效果](articles/animation/loading-effects.md)，再对照[烟花拖尾](articles/animation/buffered-fireworks.md)和[代码雨](articles/animation/buffered-code-rain.md)如何复用绘制缓冲。
 
-## 运行 Android 示例
+## 接入 Library
 
-Java 示例的包名和应用 ID 均为 `io.github.soloog.smartian`。Demo 提供两个可以直接运行的例子：
+`:smartian` 是 Java Android Library，最低支持 **Android 5.0 / API 21**。控件、几何绘制、位图处理和动画分别在 `io.github.soloog.smartian.views`、`.geometry`、`.bitmaps` 和 `.animation` 下。[源码对照表](docs/library.md) 可以按文章查找对应实现。
 
-- **字形描边**：回放动画，观察笔画沿每条字形轮廓逐步展开。
-- **位图处理**：对照同一张生成图片的原图、提亮、灰度和 Otsu 二值化效果。
-
-在 Android Studio 中打开仓库并运行 `demo` 模块，或用已配置 JDK 11 和 Android SDK 32 的终端执行：
+在同一个 Gradle 工程中使用时，在应用模块的依赖里添加 `implementation project(':smartian')`。如果通过 AAR 接入，先执行：
 
 ```sh
-./gradlew :demo:assembleDebug
+./gradlew :smartian:assembleRelease
 ```
 
-APK 输出到 `demo/build/outputs/apk/debug/demo-debug.apk`。示例应用最低要求 Android 5.0 / API 21。
+将 `smartian/build/outputs/aar/smartian-release.aar` 放到应用模块的 `libs/`，声明依赖，并在应用工程中开启 AndroidX。
+
+```groovy
+dependencies {
+    implementation files('libs/smartian-release.aar')
+    implementation 'androidx.recyclerview:recyclerview:1.2.1'
+    implementation 'androidx.core:core:1.6.0'
+}
+```
+
+```java
+import io.github.soloog.smartian.bitmaps.BitmapUtil;
+import io.github.soloog.smartian.bitmaps.ConvexLensView;
+
+Bitmap grayscale = BitmapUtil.bitmap2GrayBitmap(original);
+ConvexLensView lens = new ConvexLensView(context);
+lens.setBitmap(grayscale);
+```
+
+传给控件的位图由调用方持有，显示期间需要保持有效。在主线程设置控件输入，位图转换和相似指纹计算可以在工作线程执行。吸顶组件支持纵向正序布局。文字两端对齐在 API 26 起采用系统排版，旧版本使用系统默认对齐。
+
+## 运行 Android 示例
+
+在 Android Studio 中打开仓库并运行 `demo`，应用 ID 是 `io.github.soloog.smartian`。顶部菜单包含 30 个直接调用 Library 的示例，可以体验两种放大镜、自定义文字、吸顶列表、图片处理和粒子效果。可重播或触发的示例会显示操作按钮。
+
+已安装 JDK 11 和 Android SDK 32 时，可在终端执行：
+
+```sh
+./gradlew :smartian:lintDebug :demo:assembleDebug
+```
+
+APK 输出到 `demo/build/outputs/apk/debug/demo-debug.apk`。连接测试设备后可执行 `./gradlew :demo:connectedDebugAndroidTest`，检查示例切换和位图处理。
 
 ## 全部文章
 
