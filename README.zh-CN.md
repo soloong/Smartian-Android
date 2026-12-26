@@ -60,6 +60,12 @@ lens.setBitmap(grayscale);
 
 在 Android Studio 中打开仓库并运行 `demo`，应用 ID 是 `io.github.soloog.smartian`。顶部菜单包含 30 个直接调用 Library 的示例，可以体验两种放大镜、自定义文字、吸顶列表、图片处理和粒子效果。可重播或触发的示例会显示操作按钮。
 
+以下截图来自 [v0.1.0 Demo APK](https://github.com/soloong/Smartian-Android/releases/download/v0.1.0/smartian-demo-v0.1.0.apk) 在 Android 5.0（API 21）模拟器上的实际运行。
+
+| 字形描边 | 位图滤镜 | 滚动时的列表吸顶 |
+| :---: | :---: | :---: |
+| <img src="docs/screenshots/glyph-outlines.png" width="210" alt="字形描边"> | <img src="docs/screenshots/bitmap-filters.png" width="210" alt="位图滤镜"> | <img src="docs/screenshots/sticky-headers.png" width="210" alt="滚动时的列表吸顶"> |
+
 已安装 JDK 11 和 Android SDK 32 时，可在终端执行：
 
 ```sh

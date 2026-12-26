@@ -60,6 +60,12 @@ Inputs passed to bitmap views remain caller-owned. Keep them valid while display
 
 Open the repo in Android Studio and run `demo`. Its application ID is `io.github.soloog.smartian`. The gallery hosts 30 examples backed by the library, including both magnifiers, custom text, sticky headers, image filters, and particle effects. Select an example from the dropdown. A separate action button appears for effects that can be replayed or triggered.
 
+Screenshots from the [v0.1.0 Demo APK](https://github.com/soloong/Smartian-Android/releases/download/v0.1.0/smartian-demo-v0.1.0.apk) running on an Android 5.0 (API 21) emulator.
+
+| Glyph outlines | Bitmap filters | Sticky headers while scrolling |
+| :---: | :---: | :---: |
+| <img src="docs/screenshots/glyph-outlines.png" width="210" alt="Glyph outlines"> | <img src="docs/screenshots/bitmap-filters.png" width="210" alt="Bitmap filters"> | <img src="docs/screenshots/sticky-headers.png" width="210" alt="Sticky headers while scrolling"> |
+
 With JDK 11 and Android SDK 32 installed:
 
 ```sh
