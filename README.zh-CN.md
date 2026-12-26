@@ -6,6 +6,8 @@
 
 点标题可读仓库内的中文全文、原始代码片段和配图，并可回到掘金原文。
 
+[下载 AAR](https://github.com/soloong/Smartian-Android/releases/download/v0.1.0/smartian-v0.1.0.aar) · [下载 Demo APK](https://github.com/soloong/Smartian-Android/releases/download/v0.1.0/smartian-demo-v0.1.0.apk) · [版本说明与校验文件](https://github.com/soloong/Smartian-Android/releases/tag/v0.1.0)
+
 ## 动效预览
 
 点击原文动图即可查看实现。
@@ -27,17 +29,17 @@
 
 `:smartian` 是 Java Android Library，最低支持 **Android 5.0 / API 21**。控件、几何绘制、位图处理和动画分别在 `io.github.soloog.smartian.views`、`.geometry`、`.bitmaps` 和 `.animation` 下。[源码对照表](docs/library.md) 可以按文章查找对应实现。
 
-在同一个 Gradle 工程中使用时，在应用模块的依赖里添加 `implementation project(':smartian')`。如果通过 AAR 接入，先执行：
+在同一个 Gradle 工程中使用时，在应用模块的依赖里添加 `implementation project(':smartian')`。如果通过 AAR 接入，可[直接下载](https://github.com/soloong/Smartian-Android/releases/download/v0.1.0/smartian-v0.1.0.aar)，也可以本地构建：
 
 ```sh
 ./gradlew :smartian:assembleRelease
 ```
 
-将 `smartian/build/outputs/aar/smartian-release.aar` 放到应用模块的 `libs/`，声明依赖，并在应用工程中开启 AndroidX。
+将 AAR 放到应用模块的 `libs/`，声明依赖，并在应用工程中开启 AndroidX。下面使用 Release 下载的文件名。本地构建时，请将文件依赖中的名称改为 `smartian-release.aar`。
 
 ```groovy
 dependencies {
-    implementation files('libs/smartian-release.aar')
+    implementation files('libs/smartian-v0.1.0.aar')
     implementation 'androidx.recyclerview:recyclerview:1.2.1'
     implementation 'androidx.core:core:1.6.0'
 }
@@ -64,7 +66,7 @@ lens.setBitmap(grayscale);
 ./gradlew :smartian:lintDebug :demo:assembleDebug
 ```
 
-APK 输出到 `demo/build/outputs/apk/debug/demo-debug.apk`。连接测试设备后可执行 `./gradlew :demo:connectedDebugAndroidTest`，检查示例切换和位图处理。
+也可以[直接下载 Debug APK](https://github.com/soloong/Smartian-Android/releases/download/v0.1.0/smartian-demo-v0.1.0.apk)。本地构建的 APK 输出到 `demo/build/outputs/apk/debug/demo-debug.apk`。连接测试设备后可执行 `./gradlew :demo:connectedDebugAndroidTest`，检查示例切换和位图处理。
 
 ## 全部文章
 

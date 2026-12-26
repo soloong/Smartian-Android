@@ -6,6 +6,8 @@ Practical Android UI and graphics articles by [时光少年 (soloong)](https://j
 
 The articles are available in their original Chinese. This English index explains what each article covers. Open a title for the full text, original code samples and source link.
 
+[Download AAR](https://github.com/soloong/Smartian-Android/releases/download/v0.1.0/smartian-v0.1.0.aar) · [Download Demo APK](https://github.com/soloong/Smartian-Android/releases/download/v0.1.0/smartian-demo-v0.1.0.apk) · [Release notes and checksums](https://github.com/soloong/Smartian-Android/releases/tag/v0.1.0)
+
 ## Animated previews
 
 Click an original article preview to read how the effect was built.
@@ -27,17 +29,17 @@ Click an original article preview to read how the effect was built.
 
 `:smartian` is a Java Android library with **Android 5.0 / API 21** as its minimum version. Its public packages are `io.github.soloog.smartian.views`, `.geometry`, `.bitmaps` and `.animation`. The [source index](docs/library.md) maps all 23 articles to runnable implementations.
 
-If both modules are in the same Gradle build, add `implementation project(':smartian')` to the app module's dependencies. To consume the standalone AAR, build it first:
+If both modules are in the same Gradle build, add `implementation project(':smartian')` to the app module's dependencies. To consume the standalone AAR, [download it](https://github.com/soloong/Smartian-Android/releases/download/v0.1.0/smartian-v0.1.0.aar) or build it locally:
 
 ```sh
 ./gradlew :smartian:assembleRelease
 ```
 
-Copy `smartian/build/outputs/aar/smartian-release.aar` to the app module's `libs/` and declare its dependencies. Enable AndroidX in the consumer project.
+Copy the AAR to the app module's `libs/` and declare its dependencies. The sample below uses the Release filename. If you build locally, use `smartian-release.aar` in the file dependency. Enable AndroidX in the consumer project.
 
 ```groovy
 dependencies {
-    implementation files('libs/smartian-release.aar')
+    implementation files('libs/smartian-v0.1.0.aar')
     implementation 'androidx.recyclerview:recyclerview:1.2.1'
     implementation 'androidx.core:core:1.6.0'
 }
@@ -64,7 +66,7 @@ With JDK 11 and Android SDK 32 installed:
 ./gradlew :smartian:lintDebug :demo:assembleDebug
 ```
 
-The debug APK is written to `demo/build/outputs/apk/debug/demo-debug.apk`. To exercise the gallery and bitmap checks on a connected test device, run `./gradlew :demo:connectedDebugAndroidTest`.
+You can also [download the debug APK](https://github.com/soloong/Smartian-Android/releases/download/v0.1.0/smartian-demo-v0.1.0.apk) directly. Local builds write the debug APK to `demo/build/outputs/apk/debug/demo-debug.apk`. To exercise the gallery and bitmap checks on a connected test device, run `./gradlew :demo:connectedDebugAndroidTest`.
 
 ## Article index
 
