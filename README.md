@@ -1,0 +1,82 @@
+# Smartian-Android
+
+**English** · [简体中文](README.zh-CN.md)
+
+Practical Android UI and graphics articles by [时光少年 (soloong)](https://juejin.cn/user/923245500710296). This collection brings **23 original articles** into one place, from measuring text and laying out sticky headers to rendering glyphs, manipulating bitmaps and animating particle trails.
+
+The articles are available in their original Chinese. This English index explains what each article covers. Open a title for the full text, original code samples and source link.
+
+## Start with a problem
+
+- **Build a text component.** Start with [baselines and superscripts](articles/views/formula-text.md), then read [a single-buffer verification input](articles/views/verification-code-input.md) and [TextView layout and performance](articles/views/textview-performance.md).
+- **Draw custom graphics.** Read [custom stroke caps](articles/geometry/custom-line-caps.md), then compare the roles of `Region` and `PathMeasure` in [collision detection](articles/geometry/region-collision.md) and [glyph contours](articles/geometry/text-outline-animation.md).
+- **Process and render images.** Start with [mosaic sampling](articles/bitmaps/mosaic.md), then explore [mesh distortion](articles/bitmaps/convex-lens.md) or [bitmap filters and perceptual similarity](articles/bitmaps/bitmap-image-processing.md).
+- **Build richer animations.** Read [staggered timelines](articles/animation/sequential-animation.md) before [loading indicators](articles/animation/loading-effects.md). Compare [fireworks](articles/animation/buffered-fireworks.md) and [code rain](articles/animation/buffered-code-rain.md) for two uses of a persistent frame buffer.
+
+## Run the Android demo
+
+The Java demo uses the package and application ID `io.github.soloog.smartian`. It contains two runnable examples:
+
+- **Glyph outlines.** Replay a progressive stroke drawn along each contour in the text path.
+- **Bitmap processing.** Compare the original image with brightness, grayscale and Otsu thresholding on the same generated input.
+
+Open the repo in Android Studio and run the `demo` module. From a terminal with JDK 11 and Android SDK 32 configured:
+
+```sh
+./gradlew :demo:assembleDebug
+```
+
+The debug APK is written to `demo/build/outputs/apk/debug/demo-debug.apk`. The demo requires Android 5.0 / API 21 or later.
+
+## Article index
+
+### Text and custom views
+
+| Article | What you’ll learn |
+| --- | --- |
+| [Sticky headers with RecyclerView LayoutManager](articles/views/sticky-headers.md) | Follow child fill, scroll and relayout before pinning headers within the layout manager. Check recycling, adapter updates and scroll restoration when adapting the example. |
+| [TextView performance and text layout](articles/views/textview-performance.md) | Compare marquee and manual drawing, then study line layout and mixed Unicode text. Treat the original timing results as measurements of the author’s setup. |
+| [Verification code input with one TextView](articles/views/verification-code-input.md) | Keep editing in a single text buffer and draw individual slots, selection and cursor yourself. Validate IME, paste, focus and accessibility before shipping. |
+| [Drawing superscripts and subscripts](articles/views/formula-text.md) | Use text measurement and baselines to place superscripts and subscripts in compact math and chemistry expressions. |
+| [Drawing segmented LCD digits](articles/views/lcd-digits.md) | Map digits to segment bit masks, then draw reusable vector Paths for watch and instrument displays. |
+
+### Paths, geometry and transforms
+
+| Article | What you’ll learn |
+| --- | --- |
+| [Custom line caps on Android Canvas](articles/geometry/custom-line-caps.md) | Compare the three built-in stroke caps, then layer strokes to draw a segmented progress indicator with custom ends. |
+| [Collision detection with Region and PathMeasure](articles/geometry/region-collision.md) | Use Region for broad rejection and sample a moving path for a finer check. Sampling accuracy depends on step size and integer coordinates. |
+| [Mapping images onto a sphere in Canvas](articles/geometry/sphere-texture.md) | Derive local tangent angles and compose Camera and Canvas transforms to orient images along a sphere. |
+| [Animated glyph outlines with PathMeasure](articles/geometry/text-outline-animation.md) | Extract glyph paths, traverse every contour with nextContour, and animate sampled points. Use a consistent typeface if the same outline is required across devices. |
+
+### Bitmaps, shaders and image processing
+
+| Article | What you’ll learn |
+| --- | --- |
+| [Mosaic rendering on Android](articles/bitmaps/mosaic.md) | Compare grid color sampling with downscaling and upscaling without bitmap filtering to produce hard pixel edges. |
+| [A touch-driven magnifier with BitmapShader](articles/bitmaps/magnifier.md) | Move a clipped lens over an image and translate the shader so the magnified content tracks the touch point. |
+| [Flashing outlines from bitmap alpha](articles/bitmaps/flashing-outline.md) | Extract the alpha mask, expand the silhouette and vary the outline intensity over time. |
+| [Convex lens distortion with drawBitmapMesh](articles/bitmaps/convex-lens.md) | Displace mesh vertices around a lens center and inspect how mesh density and clipping affect the distortion. |
+| [Rendering video frames as text](articles/bitmaps/video-to-text.md) | Use a shader to color a glyph grid, precompute glyph metrics and reuse frame buffers through queues. |
+| [Bitmap brightness, grayscale, thresholding and perceptual similarity](articles/bitmaps/bitmap-image-processing.md) | Compare ColorMatrix transforms, fixed and adaptive-to-image thresholds, and a DCT-based perceptual hash with Hamming distance. Similarity scores depend on the image set and threshold. |
+
+### Animation, particles and frame buffers
+
+| Article | What you’ll learn |
+| --- | --- |
+| [Sequencing and staggering Canvas animations](articles/animation/sequential-animation.md) | Build a staggered timeline with duration and phase offsets, then compare abrupt and continuous transitions. |
+| [Listening and processing animations for voice input](articles/animation/listening-animation.md) | Use amplitude to drive the listening animation and synchronize state changes with the transition to processing. |
+| [Four loading effects on Android](articles/animation/loading-effects.md) | Explore buffer-style, fluid and particle loaders in the context of the sequencing article and its timing rules. |
+| [A particle heartbeat with Canvas](articles/animation/heartbeat.md) | Draw a heart from a mathematical curve, transform and clip the path, then animate scale and particle compositing. |
+| [Flame effects with particle emitters](articles/animation/flame-particles.md) | Combine particle lifetimes, color changes and blend modes. The second example moves two emitters around a ring. |
+| [Fireworks with a persistent drawing buffer](articles/animation/buffered-fireworks.md) | Reuse earlier pixels for trails, decay them over time, then profile draw size and rendering cost. |
+| [Animating text as a dot matrix](articles/animation/dot-matrix-text.md) | Turn glyph outlines into a sampled grid and animate its points. The article also explores coloring text and emoji. |
+| [Code rain with a persistent drawing buffer](articles/animation/buffered-code-rain.md) | Fade a persistent bitmap while adding new glyphs by column. Compare buffer resolution with output quality and drawing cost. |
+
+## About this archive
+
+The collection spans November 2023 to May 2024. Each article keeps the original byline, publication date and Juejin link. Headings and code fences were normalized for GitHub, and references between included articles now point to the local copies. Illustrations and animated previews still use their original image URLs. They depend on the original host.
+
+The article snippets reflect their original Android and AndroidX environments. When adapting them, check the API levels, view and surface lifecycle, and performance on your target devices.
+
+If you spot a broken link, formatting issue or technical correction, please open an issue with the article and section name. The articles are attributed to the original author. Third-party material retains its respective rights.

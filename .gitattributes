@@ -1,0 +1,3 @@
+# Keep original Markdown hard breaks and whitespace in archived code blocks.
+articles/**/*.md whitespace=-blank-at-eol
+gradlew.bat text eol=crlf
