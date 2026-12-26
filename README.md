@@ -6,6 +6,16 @@ Practical Android UI and graphics articles by [时光少年 (soloong)](https://j
 
 The articles are available in their original Chinese. This English index explains what each article covers. Open a title for the full text, original code samples and source link.
 
+## Animated previews
+
+Click an original article preview to read how the effect was built.
+
+| [Sticky headers while scrolling](articles/views/sticky-headers.md) | [Code rain with fading trails](articles/animation/buffered-code-rain.md) |
+| :---: | :---: |
+| <a href="articles/views/sticky-headers.md"><img src="docs/previews/sticky-header.gif" width="200" alt="Sticky headers while scrolling"></a> | <a href="articles/animation/buffered-code-rain.md"><img src="docs/previews/code-rain.gif" width="200" alt="Code rain with fading trails"></a> |
+| [Animated glyph outlines](articles/geometry/text-outline-animation.md) | [Fireworks with persistent trails](articles/animation/buffered-fireworks.md) |
+| <a href="articles/geometry/text-outline-animation.md"><img src="docs/previews/glyph-outline.gif" width="200" alt="Animated glyph outlines"></a> | <a href="articles/animation/buffered-fireworks.md"><img src="docs/previews/fireworks.gif" width="200" alt="Fireworks with persistent trails"></a> |
+
 ## Start with a problem
 
 - **Build a text component.** Start with [baselines and superscripts](articles/views/formula-text.md), then read [a single-buffer verification input](articles/views/verification-code-input.md) and [TextView layout and performance](articles/views/textview-performance.md).
@@ -75,7 +85,7 @@ The debug APK is written to `demo/build/outputs/apk/debug/demo-debug.apk`. The d
 
 ## About this archive
 
-The collection spans November 2023 to May 2024. Each article keeps the original byline, publication date and Juejin link. Headings and code fences were normalized for GitHub, and references between included articles now point to the local copies. Illustrations and animated previews still use their original image URLs. They depend on the original host.
+The collection spans November 2023 to May 2024. Each article keeps the original byline, publication date and Juejin link. Headings and code fences were normalized for GitHub, and references between included articles now point to the local copies. Images embedded in the archived articles use their original URLs. The README previews are stored in this repository.
 
 The article snippets reflect their original Android and AndroidX environments. When adapting them, check the API levels, view and surface lifecycle, and performance on your target devices.
 

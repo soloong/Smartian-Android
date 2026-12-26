@@ -6,6 +6,16 @@
 
 点标题可读仓库内的中文全文、原始代码片段和配图，并可回到掘金原文。
 
+## 动效预览
+
+点击原文动图即可查看实现。
+
+| [列表滚动中的吸顶效果](articles/views/sticky-headers.md) | [带淡出拖尾的代码雨](articles/animation/buffered-code-rain.md) |
+| :---: | :---: |
+| <a href="articles/views/sticky-headers.md"><img src="docs/previews/sticky-header.gif" width="200" alt="列表滚动中的吸顶效果"></a> | <a href="articles/animation/buffered-code-rain.md"><img src="docs/previews/code-rain.gif" width="200" alt="带淡出拖尾的代码雨"></a> |
+| [文字轮廓描边动效](articles/geometry/text-outline-animation.md) | [带持续拖尾的烟花](articles/animation/buffered-fireworks.md) |
+| <a href="articles/geometry/text-outline-animation.md"><img src="docs/previews/glyph-outline.gif" width="200" alt="文字轮廓描边动效"></a> | <a href="articles/animation/buffered-fireworks.md"><img src="docs/previews/fireworks.gif" width="200" alt="带持续拖尾的烟花"></a> |
+
 ## 从想解决的问题读起
 
 - **自定义文本组件**：先从[文字基线与上下标](articles/views/formula-text.md)入手，再读[单一文本缓冲区的验证码输入](articles/views/verification-code-input.md)和[TextView 布局与性能](articles/views/textview-performance.md)。
@@ -75,7 +85,7 @@ APK 输出到 `demo/build/outputs/apk/debug/demo-debug.apk`。示例应用最低
 
 ## 关于这份归档
 
-文章发表于 2023 年 11 月至 2024 年 5 月。归档保留作者署名、发布日期、掘金原文入口与代码片段，统一 GitHub 上的标题层级和代码块格式。收录文章之间的引用改为仓库内链接。配图与动图沿用原图链接，显示依赖原图床。
+文章发表于 2023 年 11 月至 2024 年 5 月。归档保留作者署名、发布日期、掘金原文入口与代码片段，统一 GitHub 上的标题层级和代码块格式。收录文章之间的引用改为仓库内链接。归档文章中的配图沿用原图链接，README 的动图保存在仓库内。
 
 文章代码基于各自发表时的 Android 与 AndroidX 环境。接入项目前请结合目标设备核对 API、View 与 Surface 生命周期，并按实际负载测量性能。
 
