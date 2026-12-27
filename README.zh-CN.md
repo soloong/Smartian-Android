@@ -126,3 +126,9 @@ lens.setBitmap(grayscale);
 文章代码基于各自发表时的 Android 与 AndroidX 环境。接入项目前请结合目标设备核对 API、View 与 Surface 生命周期，并按实际负载测量性能。
 
 如果发现链接失效、排版错乱或技术问题，欢迎在 Issue 中标明文章和小节。文章保留作者署名，第三方材料的权利归各权利方。
+
+## 许可证
+
+本项目采用 [MIT 许可证](LICENSE)，Copyright (c) 2026 soloong。
+
+归档文章保留原作者署名，第三方材料的权利归各权利方所有。

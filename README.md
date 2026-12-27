@@ -126,3 +126,11 @@ The collection spans November 2023 to May 2024. Each article keeps the original 
 The article snippets reflect their original Android and AndroidX environments. When adapting them, check the API levels, view and surface lifecycle, and performance on your target devices.
 
 If you spot a broken link, formatting issue or technical correction, please open an issue with the article and section name. The articles are attributed to the original author. Third-party material retains its respective rights.
+
+## License
+
+This project is licensed under the [MIT License](LICENSE).
+
+Copyright (c) 2026 soloong
+
+The archived articles retain the original author's attribution, and third-party material retains its respective rights.
